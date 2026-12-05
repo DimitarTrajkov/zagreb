@@ -109,13 +109,13 @@
     c.fillStyle = FOREST; c.font = '800 26px ' + SANS; c.textAlign = 'left'; c.fillText('NIVO: ' + X.level.name.toUpperCase(), 80, 700);
     c.fillStyle = RUST; c.font = '800 26px ' + SANS; c.fillText('PUTANJA DANA', 80, 760);
     // vremenska linija
-    const y0 = 800, step = 70; dots(c, 118, y0 + 20, 0);
+    const y0 = 800, step = Math.min(70, 440 / Math.max(1, X.STOPS.length - 1)), rr0 = Math.min(30, step * .46), fs = Math.max(24, Math.round(38 * step / 70)); dots(c, 118, y0 + 20, 0);
     c.strokeStyle = 'rgba(31,58,47,.3)'; c.lineWidth = 4; c.setLineDash([2, 12]); c.lineCap = 'round'; c.beginPath(); c.moveTo(118, y0 + 20); c.lineTo(118, y0 + step * (X.STOPS.length - 1) + 20); c.stroke(); c.setLineDash([]);
     X.STOPS.forEach((s, i) => {
       const y = y0 + i * step + 20, d = X.S.done[s.id], ci = X.S.checkin[s.id];
-      ell(c, 118, y, 30, 30, d ? MUSTARD : '#fff', FOREST, 3); emoji(c, s.emoji, 118, y, 30);
-      c.fillStyle = FOREST; c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = serif(38); c.fillText(s.title, 176, y - 4);
-      c.font = '800 24px ' + SANS; c.fillStyle = d || ci ? LEAF : 'rgba(31,58,47,.5)'; c.textAlign = 'right'; c.fillText(ci ? '✔ ' + X.hm(ci) : s.time, PW - 80, y);
+      ell(c, 118, y, rr0, rr0, d ? MUSTARD : '#fff', FOREST, 3); emoji(c, s.emoji, 118, y, rr0);
+      c.fillStyle = FOREST; c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = serif(fs); c.fillText(s.title, 176, y - 2);
+      c.font = '800 ' + Math.min(24, fs) + 'px ' + SANS; c.fillStyle = d || ci ? LEAF : 'rgba(31,58,47,.5)'; c.textAlign = 'right'; c.fillText(ci ? '✔ ' + X.hm(ci) : s.time, PW - 80, y);
     });
     if (X.S.border) { c.fillStyle = FOREST; c.font = '700 26px ' + SANS; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.fillText('🛂 Prelaz granice: ' + X.hm(X.S.border), 80, 1296); }
     X.badges.forEach((b, i) => emoji(c, b.split(' ')[0], 100 + i * 66, 1336, 40));

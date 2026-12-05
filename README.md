@@ -22,7 +22,7 @@ Stranica ima `noindex`, ali je javna za svakoga ko ima link. Fotke se **ne šalj
 
 ## Šta da prepraviš (`content.js`)
 
-Sav tekst je u `content.js`: naslovi, vremena stanica, misije, bingo polja (16), pitanja za razgovor (22), nivoi, Dinove replike i završna rečenica (`CONFIG.closing`). Moje procene, a ne iz tvog plana: vremena stanica osim 14:00–16:00, stanice "Zagreb: stigli smo" (ručak) i "Christmas market", natpis "~140 km" i ukupno `km: 280` (upiši pravu kilometražu posle puta).
+Sav tekst je u `content.js`: naslovi, vremena stanica, misije, bingo polja (16), pitanja za razgovor (22), nivoi, Dinove replike i završna rečenica (`CONFIG.closing`). Plan dana (13 stanica): Avant → po Nađu → autoput → Lidl Brežice (punjenje i peciva) → Zagreb parking → Trg bana Jelačića → Dolac i Katedrala → Kamenita vrata i Sv. Marko → Lotrščak i Uspinjača → ručak → lep tanjir (14–16h) → advent → kući. Procene: vremena stanica osim 14:00–16:00, garaže, ručak i ukupno `km: 280` (upiši pravu kilometražu posle puta).
 
 Fotke za dve stanice su iz originalnih slajdova (`img/`).
 

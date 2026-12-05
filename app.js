@@ -453,7 +453,7 @@
     ['📸', 'Fotograf', () => photoTotal() >= 5], ['🎞️', 'Režiser', () => photoTotal() >= 15], ['✍️', 'Hroničar', () => Object.values(S.notes).reduce((a, b) => a + b.length, 0) >= 5],
     ['🎯', 'Bingo majstor', () => bingoLines() >= 1], ['🍪', 'Skupljač mrvica', () => S.pick.length >= 15], ['🛂', 'Prelaz granice', () => !!S.border],
     ['🍽️', 'Umetnik', () => !!S.done.tanjir], ['💬', 'Razgovorne', () => S.cards.filter((c) => c.done).length >= 5], ['🛣️', 'Usputni', () => usputFull().length >= 3],
-    ['🥐', 'Pekarski ekspert', () => (S.tally.peciva || 0) >= 2], ['🎵', 'DJ puta', () => !!(S.songs.go || S.songs.day || S.songs.back)], ['🏁', 'Kompletan dan', () => !nextStop()]
+    ['🥐', 'Pekarski ekspert', () => (S.tally.peciva || 0) >= 2], ['🎵', 'DJ puta', () => !!(S.songs.go || S.songs.day || S.songs.back)], ['💇‍♀️', 'Kovrdže', () => !!S.done.nadja], ['🔌', 'Pit-stop', () => !!S.done.peciva], ['🏛️', 'Turista', () => ['trg', 'dolac', 'gornji', 'lotrscak'].every((id) => S.done[id])], ['🏁', 'Kompletan dan', () => !nextStop()]
   ];
   function openHQ() {
     Sfx.init(); Sfx.ok(); const p = points(), lv = level(p), pct = lv.to ? Math.round((p - lv.from) / (lv.to - lv.from) * 100) : 100;

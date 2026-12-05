@@ -37,16 +37,22 @@
   }
 
   /* ---------- razmeštaj ---------- */
-  const FR = { auto: .02, peciva: .115, put: .29, zagreb: .555, tanjir: .67, sajam: .785, kuci: .985 };
-  const BORDER = .43;
-  const ZONES = [['lj', 0, .19], ['si', .19, BORDER], ['hr', BORDER, .555], ['zg', .555, .9], ['back', .9, 1.01]];
+  const FR = { auto: .02, nadja: .075, put: .165, peciva: .29, zagreb: .49, trg: .545, dolac: .595, gornji: .645, lotrscak: .695, rucak: .745, tanjir: .80, sajam: .86, kuci: .985 };
+  const BORDER = .37, ZG = .475;
+  const ZONES = [['lj', 0, .12], ['si', .12, BORDER], ['hr', BORDER, ZG], ['zg', ZG, .92], ['back', .92, 1.01]];
   function zoneAtFrac(f) { for (const z of ZONES) if (f >= z[1] && f < z[2]) return z[0]; return 'back'; }
 
   const SPEC = {
     auto:   { w: 150, h: 104 },
-    peciva: { w: 150, h: 112, wall: '#f3e2bd', roof: '#b8643a', awning: ['#d9a441', '#f6ecd6'] },
+    peciva: { w: 160, h: 98 },
+    nadja:  { w: 132, h: 118 },
     put:    { w: 150, h: 96 },
-    zagreb: { w: 170, h: 118, wall: '#efe3c8', roof: '#a8472b', awning: ['#c8453a', '#f6ecd6'] },
+    zagreb: { w: 150, h: 100 },
+    trg:    { w: 160, h: 122 },
+    dolac:  { w: 150, h: 128 },
+    gornji: { w: 140, h: 112 },
+    lotrscak: { w: 120, h: 126 },
+    rucak:  { w: 150, h: 108, wall: '#f7e7cf', roof: '#7a4a2d', awning: ['#2f7a5d', '#f6ecd6'] },
     tanjir: { w: 150, h: 112, wall: '#e6f0e4', roof: '#2f7a5d', awning: ['#f0c878', '#fbf6e8'] },
     sajam:  { w: 160, h: 104 },
     kuci:   { w: 150, h: 104 }
@@ -147,15 +153,107 @@
       rr(c, -46, -52, 7, 52, 2, '#7b858b', '#4b555a', 1.2); rr(c, 39, -52, 7, 52, 2, '#7b858b', '#4b555a', 1.2);
       rr(c, -w / 2, -92, w, 56, 7, '#1f7a52', '#fff', 3); rr(c, -w / 2 + 4, -88, w - 8, 48, 4, null, 'rgba(255,255,255,.5)', 1);
       A.snowRoof(c, -w / 2 + 2, w / 2 - 2, -92);
-      c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff'; c.font = '800 21px Nunito, sans-serif'; c.fillText('ZAGREB', -6, -72);
-      c.font = '800 13px Nunito, sans-serif'; c.fillText('A1 · ~140 km', -4, -52);
+      c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff'; c.font = '800 21px Nunito, sans-serif'; c.fillText((s.sign || ['ZAGREB'])[0], -6, -72);
+      c.font = '800 13px Nunito, sans-serif'; c.fillText((s.sign || [0, 'A1 · ~140 km'])[1], -4, -52);
       poly(c, [[w / 2 - 28, -73], [w / 2 - 14, -73], [w / 2 - 14, -78], [w / 2 - 6, -70], [w / 2 - 14, -62], [w / 2 - 14, -67], [w / 2 - 28, -67]], '#fff');
     },
     shop(c, s) { A.STYLES.shop(c, s); plaque(c, s.emoji, -s.h - 4); },
     shop2(c, s) { A.STYLES.shop(c, s); plaque(c, s.emoji, -s.h - 4); },
     castle(c, s) { A.STYLES.castle(c, s); },
     market(c, s) { A.STYLES.market(c, s); },
-    cabin(c, s) { A.STYLES.cabin(c, s); plaque(c, s.emoji, -s.h - 10); }
+    cabin(c, s) { A.STYLES.cabin(c, s); plaque(c, s.emoji, -s.h - 10); },
+    // stambena zgrada (Nađa)
+    home(c, s) {
+      const w = s.w, h = s.h; shadow(c, w * .6, 9, .2);
+      rr(c, -w / 2, -h + 14, w, h - 14, 3, '#f2d9c4', '#a77d62', 1.6);
+      rr(c, -w / 2 - 4, -h + 8, w + 8, 10, 3, '#8a5a48', '#5d3a2d', 1.4); A.snowRoof(c, -w / 2 - 2, w / 2 + 2, -h + 8);
+      for (let r = 0; r < 3; r++) for (let k = 0; k < 3; k++) { if (r === 2 && k === 1) continue; A.win(c, -w / 2 + 14 + k * ((w - 28) / 3) + 4, -h + 26 + r * 26, 22, 18, r === 1 && k === 2); }
+      rr(c, w / 2 - 44, -h + 70, 34, 4, 1, '#5d3a2d'); // balkon
+      A.doorShape(c, 0, 26, 34, '#6b4a3a');
+      // srce na vratima
+      c.fillStyle = '#e5463a'; c.beginPath(); c.moveTo(0, -22); c.bezierCurveTo(-7, -28, -6, -34, 0, -31); c.bezierCurveTo(6, -34, 7, -28, 0, -22); c.fill();
+      plaque(c, s.emoji, -h - 4);
+    },
+    // supermarket sa punjačima (bez logoa)
+    supermarket(c, s) {
+      const w = s.w, h = s.h; shadow(c, w * .62, 9, .2);
+      rr(c, -w / 2, -h + 18, w, h - 18, 3, '#eef1f3', '#8a969c', 1.6);
+      rr(c, -w / 2 - 4, -h + 10, w + 8, 12, 3, '#3a6fc8', '#24488a', 1.4); A.snowRoof(c, -w / 2 - 2, w / 2 + 2, -h + 10);
+      rr(c, -w / 2 + 8, -h + 32, w - 16, 14, 3, '#f2c94c', '#b8902a', 1.2);
+      c.fillStyle = '#24488a'; c.font = '800 10px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('MARKET', 0, -h + 39.5);
+      rr(c, -w / 2 + 10, -42, w - 20, 40, 3, '#cfe6f0', '#5b6b71', 1.4);
+      c.strokeStyle = 'rgba(91,107,113,.6)'; c.lineWidth = 1.2; for (let x = -w / 2 + 30; x < w / 2 - 10; x += 20) { c.beginPath(); c.moveTo(x, -42); c.lineTo(x, -2); c.stroke(); }
+      rr(c, -12, -38, 24, 36, 2, '#9fc7d8', '#3a4a4f', 1.2);
+      // punjači
+      [-w / 2 - 12, -w / 2 - 26].forEach((x, i) => { rr(c, x - 5, -30, 10, 30, 3, '#f5ecd7', '#1f3a2f', 1.4); rr(c, x - 3, -26, 6, 8, 1.5, i ? '#2f7a5d' : '#6ad1ff'); ell(c, x, -12, 2, 2, '#f0c878'); });
+      plaque(c, s.emoji, -h - 4);
+    },
+    // javna garaža
+    parking(c, s) {
+      const w = s.w, h = s.h; shadow(c, w * .6, 9, .2);
+      rr(c, -w / 2, -h + 10, w, h - 10, 3, '#c9ced1', '#6f7b80', 1.6); A.snowRoof(c, -w / 2, w / 2, -h + 10);
+      for (let r = 0; r < 3; r++) { const y = -h + 22 + r * 24; rr(c, -w / 2 + 6, y, w - 12, 14, 2, '#3e4a50'); for (let k = 0; k < 4; k++) rr(c, -w / 2 + 14 + k * ((w - 28) / 4), y + 6, 18, 7, 2, ['#d0474a', '#2f9d9a', '#f0c878', '#fff'][(k + r) % 4]); }
+      rr(c, -20, -18, 40, 18, 2, '#2a2f33'); rr(c, -20, -20, 40, 3, 1, '#f0c878');
+      // P znak
+      rr(c, w / 2 - 2, -60, 4, 60, 1, '#6b6f73'); rr(c, w / 2 - 14, -82, 28, 28, 5, '#2a62b8', '#fff', 2.4);
+      c.fillStyle = '#fff'; c.font = '800 20px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('P', w / 2, -67);
+    },
+    // trg sa satom i konjanikom
+    square(c, s) {
+      const w = s.w, h = s.h; A.STYLES.piazza(c, { w: w - 30, h }); 
+      // sat na stubu
+      c.save(); c.translate(-w / 2 + 4, 0); rr(c, -2, -62, 4, 62, 1, '#3a4a4f'); ell(c, 0, -68, 10, 10, '#fffaf0', '#3a4a4f', 2); c.strokeStyle = '#3a4a4f'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(0, -68); c.lineTo(0, -75); c.moveTo(0, -68); c.lineTo(5, -66); c.stroke(); c.restore();
+      // konjanik
+      c.save(); c.translate(w / 2 - 6, 0); rr(c, -11, -14, 22, 14, 2, '#d8d2c0', '#7b6a55', 1.2);
+      const br = '#4d7a6a'; ell(c, 0, -22, 10, 5, br); rr(c, -8, -20, 2.4, 7, 1, br); rr(c, 6, -20, 2.4, 7, 1, br); poly(c, [[8, -24], [13, -32], [15, -29], [10, -21]], br); ell(c, -1, -30, 3, 5, br); ell(c, -1, -36, 2.4, 2.4, br);
+      c.restore();
+      plaque(c, s.emoji, -h - 8);
+    },
+    // katedrala sa dva tornja + crveni suncobrani (Dolac)
+    cathedral(c, s) {
+      const w = s.w, h = s.h, wall = '#efe9da', ed = '#9a8f78'; shadow(c, w * .6, 9, .22);
+      rr(c, -34, -64, 68, 64, 3, wall, ed, 1.6); poly(c, [[-38, -64], [0, -84], [38, -64]], '#8c9aa3', '#5b6b71', 1.4);
+      [-24, 24].forEach((x) => { rr(c, x - 11, -h + 20, 22, h - 20, 2, wall, ed, 1.6); poly(c, [[x - 12, -h + 20], [x, -h - 22], [x + 12, -h + 20]], '#5f7a86', '#3d525c', 1.4); rr(c, x - 1, -h - 30, 2, 9, 1, '#c9a24a'); A.win(c, x - 5, -h + 34, 10, 16); });
+      c.fillStyle = '#d8eaf2'; c.strokeStyle = ed; c.lineWidth = 1.4; c.beginPath(); c.arc(0, -50, 9, 0, TAU); c.fill(); c.stroke();
+      A.doorShape(c, 0, 18, 28, '#4a3a30');
+      // suncobrani
+      [[-w / 2 + 4, -4], [-w / 2 + 22, 4], [w / 2 - 4, -4], [w / 2 - 22, 4]].forEach((p) => { rr(c, p[0] - 1, p[1] - 14, 2, 14, 1, '#6b5a48'); c.fillStyle = '#d0474a'; c.beginPath(); c.moveTo(p[0] - 12, p[1] - 14); c.quadraticCurveTo(p[0], p[1] - 28, p[0] + 12, p[1] - 14); c.closePath(); c.fill(); c.strokeStyle = '#8a2a2a'; c.lineWidth = 1; c.stroke(); });
+      plaque(c, s.emoji, -h - 46);
+    },
+    // Sv. Marko: krov od šarenih crepova
+    stmark(c, s) {
+      const w = s.w, h = s.h, wall = '#f4efe2', ed = '#a39a83'; shadow(c, w * .6, 9, .2);
+      rr(c, -w / 2 + 10, -56, w - 34, 56, 3, wall, ed, 1.6);
+      // krov
+      const rx0 = -w / 2 + 4, rx1 = w / 2 - 18, ry = -56, rt = -96;
+      c.save(); c.beginPath(); c.moveTo(rx0, ry); c.lineTo(rx0 + 18, rt); c.lineTo(rx1 - 18, rt); c.lineTo(rx1, ry); c.closePath(); c.clip();
+      const cols = ['#c8453a', '#f6f1e6', '#3a6fc8', '#2f7a5d'];
+      for (let y = rt, r = 0; y < ry; y += 8, r++) for (let x = rx0, k = 0; x < rx1; x += 8, k++) { c.fillStyle = cols[(k + r) % 2 ? (r % 3 === 0 ? 2 : 1) : (k % 5 === 0 ? 3 : 0)]; c.fillRect(x, y, 8, 8); }
+      // dva grba
+      [[-w / 2 + 40, -76, '#d0474a'], [w / 2 - 52, -76, '#3a6fc8']].forEach((g) => { rr(c, g[0] - 9, g[1] - 10, 18, 20, 5, '#fff', '#555', 1); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) if ((i + j) % 2) { c.fillStyle = g[2]; c.fillRect(g[0] - 8 + i * 4, g[1] - 9 + j * 4.5, 4, 4.5); } });
+      c.restore(); c.strokeStyle = ed; c.lineWidth = 1.6; c.beginPath(); c.moveTo(rx0, ry); c.lineTo(rx0 + 18, rt); c.lineTo(rx1 - 18, rt); c.lineTo(rx1, ry); c.stroke();
+      // zvonik
+      rr(c, w / 2 - 22, -h - 4, 20, h + 4, 2, wall, ed, 1.6); poly(c, [[w / 2 - 24, -h - 4], [w / 2 - 12, -h - 28], [w / 2, -h - 4]], '#2f7a5d', '#1f4f3c', 1.4); A.win(c, w / 2 - 17, -h + 10, 10, 14);
+      A.doorShape(c, -8, 18, 28, '#4a3a30'); A.win(c, -w / 2 + 18, -44, 12, 18); A.win(c, w / 2 - 44, -44, 12, 18);
+      // sveće (Kamenita vrata)
+      for (let i = 0; i < 4; i++) { const x = -w / 2 - 8 + i * 6; rr(c, x - 1.5, -10, 3, 10, 1, '#fffaf0', '#b9ad94', .8); ell(c, x, -12.5, 1.6, 2.6, '#f0a83a'); }
+      plaque(c, s.emoji, -h - 40);
+    },
+    // kula Lotrščak + uspinjača
+    tower(c, s) {
+      const w = s.w, h = s.h, wall = '#efe6d2', ed = '#9a8f78'; shadow(c, w * .6, 9, .2);
+      // uspinjača (šine nizbrdo)
+      c.strokeStyle = '#6b6f73'; c.lineWidth = 2; c.beginPath(); c.moveTo(-w / 2 - 6, 0); c.lineTo(-10, -56); c.stroke(); c.beginPath(); c.moveTo(-w / 2, 0); c.lineTo(-4, -56); c.stroke();
+      c.save(); c.translate(-w / 2 + 18, -26); c.rotate(-0.95); rr(c, -11, -8, 22, 14, 3, '#3a6fc8', '#24488a', 1.2); rr(c, -8, -5, 7, 6, 1, '#cfe6f0'); rr(c, 1, -5, 7, 6, 1, '#cfe6f0'); c.restore();
+      // kula
+      rr(c, -6, -h, 48, h, 2, wall, ed, 1.6);
+      for (let i = 0; i < 5; i++) rr(c, -6 + i * 10, -h - 8, 7, 9, 1, wall, ed, 1.2);
+      A.win(c, 10, -h + 18, 14, 18); A.win(c, 10, -h + 56, 14, 18); A.doorShape(c, 18, 16, 24, '#4a3a30');
+      // top
+      rr(c, 40, -h + 22, 16, 6, 3, '#2a2f33'); ell(c, 60, -h + 25, 4, 4, 'rgba(240,240,240,.9)'); ell(c, 66, -h + 22, 5, 5, 'rgba(240,240,240,.7)');
+      plaque(c, s.emoji, -h - 26);
+    },
+    bistro(c, s) { A.STYLES.shop(c, s); rr(c, -s.w / 2 - 18, -14, 14, 3, 1, '#6b5a48'); rr(c, -s.w / 2 - 12, -12, 2, 12, 1, '#6b5a48'); plaque(c, s.emoji, -s.h - 4); }
   };
 
   /* ---------- svet ---------- */
@@ -163,9 +261,9 @@
   function nearRoad(x, y, d) { const d2 = d * d; for (let i = 0; i < RP.length; i += 2) { const dx = RP[i][0] - x, dy = RP[i][1] - y; if (dx * dx + dy * dy < d2) return true; } return false; }
   function nearBuild(x, y, pad) { for (const id in BUILD) { const b = BUILD[id]; if (x > b.x - b.w / 2 - pad && x < b.x + b.w / 2 + pad && y > b.y - b.h - pad - 24 && y < b.y + pad + 12) return true; } return false; }
 
-  const RIVER_Y = pointAt(.505 * LEN).y;
+  const RIVER_F = .45, RIVER_Y = pointAt(RIVER_F * LEN).y;
   const BORDER_P = pointAt(BORDER * LEN);
-  const TRAM_Y = pointAt(.575 * LEN).y;
+  const TRAM_F = .508, TRAM_Y = pointAt(TRAM_F * LEN).y;
   const decor = [];
 
   function build(scale) {
@@ -186,7 +284,7 @@
       c.fillStyle = rg; c.fillRect(p.x - 260, p.y - 260, 520, 520);
     }
     // njive u Hrvatskoj (pruge pod snegom)
-    const hrA = pointAt(BORDER * LEN).y + 40, hrB = pointAt(.555 * LEN).y - 140;
+    const hrA = pointAt(BORDER * LEN).y + 40, hrB = pointAt(ZG * LEN).y - 140;
     for (let i = 0; i < 7; i++) {
       const fx = R() < .5 ? 24 + R() * 60 : W - 150 - R() * 40, fy = hrA + R() * (hrB - hrA - 80), fw = 90 + R() * 40, fh = 60 + R() * 30;
       if (nearRoad(fx + fw / 2, fy + fh / 2, 120) || fy > hrB) continue;
@@ -215,7 +313,7 @@
     for (const id in BUILD) { const b = BUILD[id]; c.beginPath(); c.moveTo(b.rx, b.ry); c.quadraticCurveTo(lerp(b.rx, b.x, .5), b.y + 10, b.x, b.y + 4); c.lineWidth = 16; c.strokeStyle = '#fff'; c.stroke(); c.lineWidth = 12; c.strokeStyle = '#e1cfa6'; c.stroke(); }
     // most
     (function () {
-      const p = pointAt(.505 * LEN); let best = 0, bd = 1e9; for (let i = 0; i < RP.length; i++) { const dd = Math.abs(RP[i][1] - RIVER_Y); if (dd < bd) { bd = dd; best = i; } }
+      const p = pointAt(RIVER_F * LEN); let best = 0, bd = 1e9; for (let i = 0; i < RP.length; i++) { const dd = Math.abs(RP[i][1] - RIVER_Y); if (dd < bd) { bd = dd; best = i; } }
       const q = RP[best]; c.save(); c.translate(q[0], q[1]); c.rotate(p.a); rr(c, -38, -21, 76, 42, 4, '#8a6a4a', '#4d3825', 1.6);
       c.strokeStyle = 'rgba(60,40,25,.5)'; c.lineWidth = 1.2; for (let x = -34; x < 36; x += 6) { c.beginPath(); c.moveTo(x, -20); c.lineTo(x, 20); c.stroke(); }
       rr(c, -38, -22, 76, 4, 2, '#d8d2c0', '#7b6a55', 1); rr(c, -38, 18, 76, 4, 2, '#d8d2c0', '#7b6a55', 1);
@@ -249,11 +347,11 @@
     function charger(x, y) { things.push({ y, draw() { c.save(); c.translate(x, y); ell(c, 0, 0, 8, 2.5, 'rgba(30,50,60,.2)'); rr(c, -4, -26, 8, 26, 2, '#f5ecd7', '#1f3a2f', 1.2); rr(c, -2.5, -22, 5, 8, 1, '#2f7a5d'); c.restore(); } }); }
     // raspored neživih stvari
     const pa = (f) => pointAt(f * LEN);
-    const cp1 = pa(.34), cp2 = pa(.375), ch = pa(.145), cs = pa(.255), tr = pa(.575);
+    const cp1 = pa(.39), cp2 = pa(.42), ch = pa(.13), tr = pa(TRAM_F);
     cow(clamp(cp1.x - 90, 30, W - 30), cp1.y, 1); cow(clamp(cp1.x - 120, 30, W - 30), cp1.y + 22, -1);
     cow(clamp(cp2.x + 90, 30, W - 30), cp2.y + 14, -1); cow(clamp(cp2.x + 120, 30, W - 30), cp2.y + 36, 1);
     church(clamp(ch.x - 120, 40, W - 60), ch.y + 20);
-    hillCastle(clamp(cs.x + 150, 50, W - 70), cs.y - 40);
+    hillCastle(BUILD.peciva.x > 320 ? 80 : W - 80, BUILD.peciva.y - 24);
     tram(tr.x < 320 ? tr.x + 140 : tr.x - 140, TRAM_Y + 4, tr.x < 320 ? 1 : -1);
     charger(BUILD.auto.x + 38, BUILD.auto.y + 26); charger(BUILD.auto.x + 52, BUILD.auto.y + 28);
     things.forEach((t) => { t.fx = t.y; });
@@ -283,10 +381,10 @@
     // snešci, jelke, klupe, lampe
     [[60, 340 + OY], [580, 1190 + OY], [90, 2560 + OY], [560, 2800 + OY]].forEach((p) => { if (!nearRoad(p[0], p[1], 40) && !nearBuild(p[0], p[1], 20)) things2.push({ x: p[0], y: p[1], kind: 'snowman' }); });
     [[BUILD.zagreb.x + (BUILD.zagreb.x > 320 ? -100 : 100), BUILD.zagreb.y + 52, 'xmas'], [BUILD.sajam.x + (BUILD.sajam.x > 320 ? -108 : 108), BUILD.sajam.y + 30, 'xmas']].forEach((t) => { if (t[0] > 30 && t[0] < W - 30) things2.push({ x: t[0], y: t[1], kind: t[2] }); });
-    [.6, .65, .72, .8, .86].forEach((f, i) => { const p = pointAt(f * LEN), s = i % 2 ? 1 : -1; if (!nearBuild(p.x + s * 36, p.y, 24)) things2.push({ x: p.x + s * 34, y: p.y + 4, kind: 'lamp' }); });
+    [.52, .62, .67, .72, .77, .83, .89].forEach((f, i) => { const p = pointAt(f * LEN), s = i % 2 ? 1 : -1; if (!nearBuild(p.x + s * 36, p.y, 24)) things2.push({ x: p.x + s * 34, y: p.y + 4, kind: 'lamp' }); });
     function nearestFrac(x, y) { let b = 0, bd = 1e12; for (let i = 0; i < RP.length; i += 3) { const dx = RP[i][0] - x, dy = RP[i][1] - y, dd = dx * dx + dy * dy; if (dd < bd) { bd = dd; b = i; } } return L[b] / LEN; }
     const all = things.map((t) => ({ y: t.y, f: t.draw })).concat(things2.map((t) => ({ y: t.y, f: () => { const s = SP[t.kind]; if (s) c.drawImage(s.cv, t.x - s.w / 2, t.y - s.h + 2, s.w, s.h); } })))
-      .concat(order.map((id) => ({ y: BUILD[id].y, f: () => { const b = BUILD[id], st = window.STOPS[b.i], sp = SPEC[id]; c.save(); c.translate(b.x, b.y); (DRAW[st.style] || A.STYLES.shop)(c, Object.assign({ emoji: st.emoji }, sp)); c.restore(); } })));
+      .concat(order.map((id) => ({ y: BUILD[id].y, f: () => { const b = BUILD[id], st = window.STOPS[b.i], sp = SPEC[id]; c.save(); c.translate(b.x, b.y); (DRAW[st.style] || A.STYLES.shop)(c, Object.assign({ emoji: st.emoji, sign: st.sign }, sp)); c.restore(); } })));
     all.sort((a, b) => a.y - b.y).forEach((o) => o.f());
     // svetla prozora (za živi sloj)
     built = { scale, cv };
